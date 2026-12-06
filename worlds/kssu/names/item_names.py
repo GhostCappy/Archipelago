@@ -137,6 +137,8 @@ progressive_mku = "Meta Knightmare Ultra - Progressive Level"
 rainbow_star = "Rainbow Star"
 cave_key = "Cave Key"
 
+ut_hard_logic = "Hard Logic"
+
 # Items
 one_up = "1-Up"
 maxim_tomato = "Maxim Tomato"

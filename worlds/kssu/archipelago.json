@@ -1,6 +1,6 @@
 {
 "game": "Kirby Super Star Ultra", 
-"world_version": "0.2.21",
+"world_version": "0.3.0",
 "authors": ["GhostCappy"], 
 "minimum_ap_version": "0.6.7",
 "version": 7,

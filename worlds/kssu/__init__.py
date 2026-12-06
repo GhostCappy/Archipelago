@@ -26,7 +26,6 @@ from .rules import set_rules
 from . import web_world
 logger = logging.getLogger("Kirby Super Star Ultra")
 
-    
 # Details for game ROM
 class KSSUSettings(settings.Group):
     class RomFile(settings.UserFilePath):
@@ -63,14 +62,25 @@ class KSSUWorld(World):
     location_name_to_id = {location: data.code
                            for location, data in location_table.items() if data.code}
     
+    # Universal Tracker stuff for hard logic
+    # Also add thing for YAML-Less tracking later
+    glitched_logic = item_names.ut_hard_logic
+    
     def __init__(self, multiworld: MultiWorld, player: int):
         super().__init__(multiworld, player)
         self.rom_name: bytearray = bytearray()
         self.rom_name_available_event = threading.Event()
         self.treasure_value = []
+        
+    # I'm so lazy............
+    # Probably not that hard though
+    def apply_ut_slot_data(self) -> None:
+        pass
           
     # Verifies user options
-    def generate_early(self) -> None:        
+    def generate_early(self) -> None:       
+        self.apply_ut_slot_data()
+         
         # Goal doesn't require the game it needs to goal.    
         goal_required_game = {
             "milky_way_wishes": "Milky Way Wishes",
@@ -142,12 +152,16 @@ class KSSUWorld(World):
                               f"to complete Main-Game Completion goal.")
 
         # proper UT support
+        # Need to update later for yaml-less
         if hasattr(self.multiworld, "generation_is_fake"):
             self.options.included_maingames = IncludedMainGames.valid_keys
-            self.options.foodsanity.value = False
+            self.options.foodsanity.value = set()
             self.options.essences.value = False
           
     def create_item(self, name, force_classification: ItemClassification | None = None):
+        if name == item_names.ut_hard_logic:
+            return KSSUItem(name, ItemClassification.progression, None, self.player)
+        
         # Make sure the item is in the item table
         if name not in item_table:
             raise Exception(f"{name} is not a valid item name for Kirby Super Star Ultra.")
@@ -279,6 +293,9 @@ class KSSUWorld(World):
                                 for region in ["Crystal", "Old Tower", "Garden"]],
                                self.options.the_great_cave_offensive_required_gold.value]
         
+        if self.ut_slot_data and self.ut_slot_data.get("treasure_value"):
+            self.treasure_value = list(self.ut_slot_data["treasure_value"])
+        
         self.multiworld.itempool += itempool
         # DEBUG: detect event items placed on real locations
         for loc in self.multiworld.get_locations(self.player):
@@ -294,7 +311,9 @@ class KSSUWorld(World):
     def fill_slot_data(self) -> Mapping[str, Any]:
         slot_data = self.options.as_dict("included_maingames", "foodsanity", "essences", 
                                          "milky_way_wishes_mode", "deathlink", "required_maingame_completions",
-                                         "the_great_cave_offensive_areas", "megaton_punch_difficulties", "samurai_kirby_difficulties")
+                                         "the_great_cave_offensive_areas", "megaton_punch_difficulties", 
+                                         "samurai_kirby_difficulties", "hard_logic", "samurai_kirby_wins", 
+                                         "include_subgames", "starting_maingame")
         slot_data.update({
             "goal": self.options.goal.current_key,
             "treasure_value": self.treasure_value,

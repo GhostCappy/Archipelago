@@ -20,6 +20,7 @@ maingame_mapping = {
 
 class Goal(Choice):
     """Sets the goal of your world.
+    Choosing a game-specific goal will force that game into Required Main-Games.
 
     - **Milky Way Wishes:** Defeat Marx and complete Milky Way Wishes.
     - **Main-Game Completion:** Complete a set of required Main Games.
@@ -39,9 +40,10 @@ class Goal(Choice):
 
 class RequiredMainGameCompletions(Range):
     """
-    How many main-games must be completed for the game to be considered complete.
+    NOTE: This option ONLY applies if Main-Game Completion is set as the goal.
+    Otherwise, this option will be ignored.
     
-    This option only applies when Main-Game Completion is set as the goal.
+    How many main-games must be completed for the Main-Game Completion goal to be reached.
     """
     display_name = "Required Main-Game Completions"
     range_start = 1
@@ -50,7 +52,8 @@ class RequiredMainGameCompletions(Range):
     
 class RequiredMainGames(OptionSet):
     """
-    Which main-games are required to be completed for the game to be considered complete.
+    Which main-games are required to be completed in order to reach the goal.
+    If your goal is tied to a main-game, it will automatically be included.
     """
     display_name = "Required Main-Games"
     valid_keys = {
@@ -108,7 +111,7 @@ class IncludedMainGames(OptionSet):
     
 class TGCOAreas(Choice):
     """
-    Determines how new areas are unlocked in The Great Cave Offensive
+    Determines how new areas are unlocked in The Great Cave Offensive.
     
     Key: New areas are unlocked with progressive keys found in the pool. Four keys are required to finish the mode.
     
@@ -259,6 +262,16 @@ class SamuaraiWins(Range):
     range_start = 1
     range_end = 5
     default = 4
+    
+class HardLogic(Toggle):
+    """
+    Enables hard logic.
+    
+    This changes the logic of some of the main-games, which may require you to bring
+    abilities across multiple rooms or beat multiple bosses without any abilities.
+    """
+    display_name = "Hard Logic"
+    default = False
 
 class TrapFillChance(Range):
     """Replace a percentage of filler items in the item pool with random traps."""
@@ -289,6 +302,7 @@ class EjectTrapWeight(Range):
 @dataclass
 class KSSUOptions(PerGameCommonOptions):
     deathlink: DeathLink
+    hard_logic: HardLogic
     goal: Goal
     required_maingame_completions: RequiredMainGameCompletions
     required_maingames: RequiredMainGames
@@ -314,6 +328,7 @@ class KSSUOptions(PerGameCommonOptions):
 option_groups = [
     OptionGroup("General Options", [
         Goal,
+        HardLogic,
         RequiredMainGameCompletions,
         RequiredMainGames,
         StartingMainGame,

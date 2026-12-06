@@ -2,12 +2,14 @@ import typing
 from typing import Dict, TYPE_CHECKING
 from .items import main_game_completion
 from .names import location_names, item_names
-from .options import Goal
+from .options import Goal, HardLogic
 
-from rule_builder.rules import HasAll, HasAny, Has, HasFromList, HasAnyCount, HasGroupUnique
+from rule_builder.rules import HasAll, HasAny, Has, HasFromList, HasAnyCount, HasGroupUnique, OptionFilter
 
 if TYPE_CHECKING:
     from . import KSSUWorld
+    
+hard_logic_on = Has(item_names.ut_hard_logic) | OptionFilter(HardLogic, HardLogic.option_true)
 
 # Abilities that can hit switches (and food if enabled)
 def dyna_blade_rules(world: "KSSUWorld") -> None:
@@ -60,19 +62,19 @@ def the_great_cave_rules(world: "KSSUWorld") -> None:
              HasAny(item_names.cutter, item_names.sword, item_names.wing))
     set_rule(world.get_location(location_names.tgco_treasure_18),
              HasAny(item_names.crash, item_names.yoyo,
-                                          item_names.bomb, item_names.beam))
+                    item_names.bomb, item_names.beam) | Has(item_names.wing) & hard_logic_on)
     set_rule(world.get_location(location_names.tgco_treasure_19),
              HasAny(item_names.crash, item_names.yoyo,
-                                          item_names.bomb, item_names.beam))
+                    item_names.bomb, item_names.beam) | Has(item_names.wing) & hard_logic_on)
     set_rule(world.get_location(location_names.tgco_treasure_20),
              HasAny(item_names.crash, item_names.yoyo,
-                                          item_names.bomb, item_names.beam))
+                    item_names.bomb, item_names.beam) | Has(item_names.wing) & hard_logic_on)
     set_rule(world.get_location(location_names.tgco_treasure_21),
              HasAny(item_names.crash, item_names.yoyo,
-                                          item_names.bomb, item_names.beam))
+                    item_names.bomb, item_names.beam) | Has(item_names.wing) & hard_logic_on)
     set_rule(world.get_location(location_names.tgco_treasure_22),
              HasAny(item_names.crash, item_names.yoyo,
-                                          item_names.bomb, item_names.beam))
+                    item_names.bomb, item_names.beam) | Has(item_names.wing) & hard_logic_on)
     set_rule(world.get_location(location_names.tgco_treasure_28),
              HasAny(item_names.crash, item_names.yoyo,
                                           item_names.bomb, item_names.beam))
@@ -122,7 +124,8 @@ def revenge_of_metaknight_rules(world: "KSSUWorld") -> None:
     set_rule(world.get_entrance("RoMK - Chapter 3 -> RoMK - Chapter 4"),
              Has(item_names.fire))
     set_rule(world.get_entrance("RoMK - Chapter 4 -> RoMK - Chapter 5"),
-             HasAny(item_names.beam, item_names.yoyo, item_names.jet, item_names.cutter))
+             HasAny(item_names.beam, item_names.yoyo, item_names.jet, item_names.cutter)
+             | HasAny(item_names.ninja, item_names.fighter) & hard_logic_on)
     set_rule(world.get_location(location_names.romk_chapter_6),
              HasAny(item_names.wing, item_names.suplex))
     set_rule(world.get_entrance("RoMK - Chapter 6 -> RoMK - Chapter 7"),
@@ -186,10 +189,10 @@ def set_rules(world: "KSSUWorld") -> None:
         set_rule = world.set_rule
         for i in range(4, 10):
             set_rule(world.get_location(f"The Arena - {i} Straight Wins"),
-                        HasGroupUnique("Copy Ability", 1))
+                        HasGroupUnique("Copy Ability", 1) | hard_logic_on)
         for i in range(10, 21):
             set_rule(world.get_location(f"The Arena - {i} Straight Wins"),
-                        HasGroupUnique("Copy Ability", 5))
+                        HasGroupUnique("Copy Ability", 5) | hard_logic_on) 
 
     # Helper to Hero
 
@@ -198,7 +201,7 @@ def set_rules(world: "KSSUWorld") -> None:
         set_rule = world.set_rule
         for i in range(4, 11):
             set_rule(world.get_location(f"The True Arena - {i} Straight Wins"),
-                        HasGroupUnique("Copy Ability", 5))
+                        HasGroupUnique("Copy Ability", 5) | hard_logic_on)
 
             
     # Goaling    
