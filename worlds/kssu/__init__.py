@@ -10,14 +10,14 @@ import math
 import settings
 from worlds.AutoWorld import World
 from BaseClasses import MultiWorld, ItemClassification, Item, CollectionState
-from Options import OptionError
+from Options import OptionError, Option
 
-from typing import Any, List, Mapping, Dict, ClassVar
+from typing import Any, List, Mapping, Dict, ClassVar, Optional
 
 from .names import item_names
 from .rom import KSSUProcedurePatch, write_tokens
 from .regions import create_regions
-from .options import KSSUOptions, maingame_mapping, IncludedMainGames, Foodsanity
+from .options import KSSUOptions, maingame_mapping, IncludedMainGames, Foodsanity, StartingMainGame, SamuaraiWins
 from .client import KSSUClient 
 from .items import (lookup_item_to_id, item_table, item_groups, KSSUItem, filler_item_weights, copy_abilities,
                     main_games, sub_games, dyna_items, mku_items, planets, treasures)
@@ -64,22 +64,31 @@ class KSSUWorld(World):
     
     # Universal Tracker stuff for hard logic
     # Also add thing for YAML-Less tracking later
-    glitched_logic = item_names.ut_hard_logic
+    ut_can_gen_without_yaml = True
+    glitches_item_name = item_names.ut_hard_logic
     
     def __init__(self, multiworld: MultiWorld, player: int):
         super().__init__(multiworld, player)
         self.rom_name: bytearray = bytearray()
         self.rom_name_available_event = threading.Event()
         self.treasure_value = []
+        self.ut_regen: bool = False
+        self.ut_slot_data: Optional[Dict[str, Any]] = None
         
-    # I'm so lazy............
-    # Probably not that hard though
-    def apply_ut_slot_data(self) -> None:
-        pass
-          
     # Verifies user options
-    def generate_early(self) -> None:       
-        self.apply_ut_slot_data()
+    def generate_early(self) -> None:     
+        ut_regen = getattr(self.multiworld, "re_gen_passthrough", {})
+        if self.game in ut_regen:
+            ut_regen: Dict[str, Any] = ut_regen[self.game]
+            self.ut_regen = True
+            self.ut_treasure_value = ut_regen.get("treasure_value")
+
+            # from the UT docs (sorry mario sunshine)
+            # I am also sorry Neon White
+            for key, value in ut_regen.items():
+                option = getattr(self.options, key, None)
+                if isinstance(option, Option):
+                    setattr(self.options, key, type(option).from_any(value))
          
         # Goal doesn't require the game it needs to goal.    
         goal_required_game = {
@@ -152,9 +161,9 @@ class KSSUWorld(World):
                               f"to complete Main-Game Completion goal.")
 
         # proper UT support
-        # Need to update later for yaml-less
-        if hasattr(self.multiworld, "generation_is_fake"):
-            self.options.included_maingames = IncludedMainGames.valid_keys
+        if getattr(self.multiworld, "generation_is_fake", False):
+            if not self.ut_regen:
+                self.options.included_maingames = IncludedMainGames.valid_keys
             self.options.foodsanity.value = set()
             self.options.essences.value = False
           
@@ -313,7 +322,7 @@ class KSSUWorld(World):
                                          "milky_way_wishes_mode", "deathlink", "required_maingame_completions",
                                          "the_great_cave_offensive_areas", "megaton_punch_difficulties", 
                                          "samurai_kirby_difficulties", "hard_logic", "samurai_kirby_wins", 
-                                         "include_subgames", "starting_maingame")
+                                         "include_subgames", "starting_maingame",)
         slot_data.update({
             "goal": self.options.goal.current_key,
             "treasure_value": self.treasure_value,
