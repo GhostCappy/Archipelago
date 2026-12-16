@@ -200,14 +200,10 @@ class Foodsanity(OptionSet):
 
     default = frozenset()
 
-# Not yet implemented
 class EssencesSanity(Toggle):
     """
-    [Not currently implemented]
     Adds Copy Essence pedestals across all main-games to the location pool.
-    This includes Dyna Blade, The Great Cave Offensive, Gourmet Race, Revenge Of Meta Knight, and Milky Way Wishes
-    
-    AKA Essence-Sanity.
+    This includes Dyna Blade, The Great Cave Offensive, Gourmet Race, Revenge Of Meta Knight, and Milky Way Wishes.
     """
     display_name = "Essence-sanity"
     

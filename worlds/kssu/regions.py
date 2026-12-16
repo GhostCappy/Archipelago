@@ -16,12 +16,15 @@ def add_locations(world: "KSSUWorld", region: KSSURegion, locations: dict[str, L
     filter_list = [""]
     
     # Foodsanity Locations
-    if world.options.foodsanity:
+    if "Maxim Tomato" in world.options.consumables:
         filter_list.append("maxim")
+    if "1-Up" in world.options.consumables:
         filter_list.append("one_up")
+    if "Invincibility Candy" in world.options.consumables:
         filter_list.append("candy")
-        filter_list.append("tomato")
-
+    if "Arena Maxim Tomato" in world.options.consumables:
+        filter_list.append("arena_maxim")
+            
     # Essencesanity Locations
     if world.options.essences:
         filter_list.append("essence")

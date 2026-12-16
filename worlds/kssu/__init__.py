@@ -165,7 +165,7 @@ class KSSUWorld(World):
             if not self.ut_regen:
                 self.options.included_maingames = IncludedMainGames.valid_keys
             self.options.foodsanity.value = set()
-            self.options.essences.value = False
+            self.options.essences.value = True
           
     def create_item(self, name, force_classification: ItemClassification | None = None):
         if name == item_names.ut_hard_logic:

@@ -115,7 +115,14 @@ def the_great_cave_rules(world: "KSSUWorld") -> None:
              HasAny(item_names.beam, item_names.crash))
     set_rule(world.get_location(location_names.tgco_treasure_59),
              HasAny(item_names.ninja, item_names.sword, item_names.wing, item_names.cutter))
-
+    
+    # Essences
+    if world.options.essences:
+        set_rule(world.get_location(location_names.tgco_ot_mirror),
+             Has(item_names.plasma) |
+             (HasAny(item_names.ninja, item_names.sword, item_names.wing)
+              & Has(item_names.stone)))
+        
 # Abilities that can access cannon, food and essences
 def revenge_of_metaknight_rules(world: "KSSUWorld") -> None:
     set_rule = world.set_rule
@@ -129,6 +136,16 @@ def revenge_of_metaknight_rules(world: "KSSUWorld") -> None:
     set_rule(world.get_location(location_names.romk_chapter_6),
              HasAny(item_names.wing, item_names.suplex))
     set_rule(world.get_entrance("RoMK - Chapter 6 -> RoMK - Chapter 7"),
+             HasAny(item_names.wing, item_names.suplex))
+    
+    # Essences
+    if world.options.essences:
+        # romk_c3_parasol & romk_c3_ninja
+        set_rule(world.get_location(location_names.romk_c3_mirror),
+             HasAny(item_names.hammer, item_names.stone))
+        
+        # romk_c6_bomb
+        set_rule(world.get_location(location_names.romk_c6_yoyo),
              HasAny(item_names.wing, item_names.suplex))
 
 # Abilities that can access essences and food

@@ -38,16 +38,27 @@ spring_breeze_locations = {
 
 peanut_plains_locations = {
     location_names.db_stage_1: LocationData(BASE_ID + 4),
+    location_names.db_pp_sword: LocationData(BASE_ID + 0x800, "essence"),
 }
 
 mallow_castle_locations = {
     location_names.db_stage_2: LocationData(BASE_ID + 5),
     location_names.db_switch_1: LocationData(BASE_ID + 9),
+    location_names.db_mc_wheel: LocationData(BASE_ID + 0x801, "essence"),
 }
 
 # Essences will be here, when implemented
 bonus_1_locations = {
-
+    location_names.db_b1_beam: LocationData(BASE_ID + 0x802, "essence"),
+    location_names.db_b1_fire: LocationData(BASE_ID + 0x803, "essence"),
+    location_names.db_b1_mirror: LocationData(BASE_ID + 0x804, "essence"),
+    location_names.db_b1_fighter: LocationData(BASE_ID + 0x805, "essence"),
+    location_names.db_b1_cutter: LocationData(BASE_ID + 0x806, "essence"),
+    location_names.db_b1_plasma: LocationData(BASE_ID + 0x807, "essence"),
+    location_names.db_b1_ninja: LocationData(BASE_ID + 0x808, "essence"),
+    location_names.db_b1_sword: LocationData(BASE_ID + 0x809, "essence"),
+    location_names.db_b1_bomb: LocationData(BASE_ID + 0x80A, "essence"),
+    location_names.db_b1_hammer: LocationData(BASE_ID + 0x80B, "essence"),
 }
 
 cocoa_cave_locations = {
@@ -58,17 +69,30 @@ cocoa_cave_locations = {
 candy_mountain_locations = {
     location_names.db_stage_4: LocationData(BASE_ID + 7),
     location_names.db_switch_2: LocationData(BASE_ID + 10),
+    location_names.db_cm_hammer: LocationData(BASE_ID + 0x80C, "essence"),
+    location_names.db_cm_copy: LocationData(BASE_ID + 0x80D, "essence"),
 }
 
 # Essences will be here, when implemented
 bonus_2_locations = {
-
+    location_names.db_b2_wheel: LocationData(BASE_ID + 0x80E, "essence"),
+    location_names.db_b2_yoyo: LocationData(BASE_ID + 0x80F, "essence"),
+    location_names.db_b2_wing: LocationData(BASE_ID + 0x810, "essence"),
+    location_names.db_b2_stone: LocationData(BASE_ID + 0x811, "essence"),
+    location_names.db_b2_parasol: LocationData(BASE_ID + 0x812, "essence"),
+    location_names.db_b2_jet: LocationData(BASE_ID + 0x813, "essence"),
+    location_names.db_b2_ice: LocationData(BASE_ID + 0x814, "essence"),
+    location_names.db_b2_suplex: LocationData(BASE_ID + 0x815, "essence"),
+    location_names.db_b2_copy: LocationData(BASE_ID + 0x816, "essence"),
 }
 
 dyna_blade_nest_locations = {
     location_names.db_stage_5: LocationData(BASE_ID + 8),
     location_names.db_complete: LocationData(None),
-
+    location_names.db_db_cutter: LocationData(BASE_ID + 0x860, "essence"),
+    location_names.db_db_beam: LocationData(BASE_ID + 0x861, "essence"),
+    location_names.db_db_fire: LocationData(BASE_ID + 0x862, "essence"),
+    location_names.db_db_sword: LocationData(BASE_ID + 0x863, "essence"),
 }
 
 dyna_blade_locations = {
@@ -87,6 +111,11 @@ gourmet_race_locations = {
     location_names.gr_stage_3: LocationData(BASE_ID + 14),
     location_names.gr_win: LocationData(BASE_ID + 292),
     location_names.gr_complete: LocationData(None),
+    location_names.gr_jet: LocationData(BASE_ID + 0x817, "essence"),
+    location_names.gr_parasol: LocationData(BASE_ID + 0x818, "essence"),
+    location_names.gr_ninja: LocationData(BASE_ID + 0x819, "essence"),
+    location_names.gr_wing: LocationData(BASE_ID + 0x81A, "essence"),
+    location_names.gr_wheel: LocationData(BASE_ID + 0x81B, "essence"),
 }
 
 subtree_locations = {
@@ -104,6 +133,9 @@ subtree_locations = {
     location_names.tgco_treasure_11: LocationData(BASE_ID + 29),
     location_names.tgco_treasure_12: LocationData(BASE_ID + 30),
     location_names.tgco_treasure_13: LocationData(BASE_ID + 31),
+    location_names.tgco_st_jet: LocationData(BASE_ID + 0x81C, "essence"),
+    location_names.tgco_st_mirror: LocationData(BASE_ID + 0x81D, "essence"),
+    location_names.tgco_st_sword: LocationData(BASE_ID + 0x81E, "essence"),
 }
 
 crystal_locations = {
@@ -124,6 +156,9 @@ crystal_locations = {
     location_names.tgco_treasure_27: LocationData(BASE_ID + 45),
     location_names.tgco_treasure_28: LocationData(BASE_ID + 46),
     location_names.tgco_treasure_29: LocationData(BASE_ID + 47),
+    location_names.tgco_cr_fighter: LocationData(BASE_ID + 0x81F, "essence"),
+    location_names.tgco_cr_wing: LocationData(BASE_ID + 0x820, "essence"),
+    location_names.tgco_cr_jet: LocationData(BASE_ID + 0x821, "essence"),
 }
 
 old_tower_locations = {
@@ -144,6 +179,18 @@ old_tower_locations = {
     location_names.tgco_treasure_43: LocationData(BASE_ID + 61),
     location_names.tgco_treasure_44: LocationData(BASE_ID + 62),
     location_names.tgco_treasure_45: LocationData(BASE_ID + 63),
+    location_names.tgco_ot_sleep_1: LocationData(BASE_ID + 0x822, "essence"),
+    location_names.tgco_ot_sleep_2: LocationData(BASE_ID + 0x823, "essence"),
+    location_names.tgco_ot_sleep_3: LocationData(BASE_ID + 0x824, "essence"),
+    location_names.tgco_ot_sleep_4: LocationData(BASE_ID + 0x825, "essence"),
+    location_names.tgco_ot_sleep_5: LocationData(BASE_ID + 0x826, "essence"),
+    location_names.tgco_ot_sleep_6: LocationData(BASE_ID + 0x827, "essence"),
+    location_names.tgco_ot_sleep_7: LocationData(BASE_ID + 0x828, "essence"),
+    location_names.tgco_ot_sleep_8: LocationData(BASE_ID + 0x829, "essence"),
+    location_names.tgco_ot_ninja: LocationData(BASE_ID + 0x82A, "essence"),
+    location_names.tgco_ot_wing: LocationData(BASE_ID + 0x82B, "essence"),
+    location_names.tgco_ot_plasma: LocationData(BASE_ID + 0x82C, "essence"),
+    location_names.tgco_ot_mirror: LocationData(BASE_ID + 0x82D, "essence"),
 }
 
 garden_locations = {
@@ -165,6 +212,17 @@ garden_locations = {
     location_names.tgco_treasure_58: LocationData(BASE_ID + 76),
     location_names.tgco_treasure_59: LocationData(BASE_ID + 77),
     location_names.tgco_treasure_60: LocationData(BASE_ID + 78),
+    location_names.tgco_ga_jet: LocationData(BASE_ID + 0x82E, "essence"),
+    location_names.tgco_ga_wing_1: LocationData(BASE_ID + 0x82F, "essence"),
+    location_names.tgco_ga_ninja: LocationData(BASE_ID + 0x830, "essence"),
+    location_names.tgco_ga_wing_2: LocationData(BASE_ID + 0x831, "essence"),
+    location_names.tgco_ga_plasma: LocationData(BASE_ID + 0x832, "essence"),
+    location_names.tgco_ga_wheel: LocationData(BASE_ID + 0x833, "essence"),
+    location_names.tgco_ga_sleep: LocationData(BASE_ID + 0x834, "essence"),
+    location_names.tgco_ga_parasol_1: LocationData(BASE_ID + 0x835, "essence"),
+    location_names.tgco_ga_bomb: LocationData(BASE_ID + 0x836, "essence"),
+    location_names.tgco_ga_ice: LocationData(BASE_ID + 0x837, "essence"),
+    location_names.tgco_ga_parasol_2: LocationData(BASE_ID + 0x838, "essence"),
 }
 
 tgco_locations = {
@@ -180,27 +238,67 @@ romk_chapter_1_locations = {
 
 romk_chapter_2_locations = {
     location_names.romk_chapter_2: LocationData(BASE_ID + 80),
+        location_names.romk_c2_parasol: LocationData(BASE_ID + 0x839, "essence"),
+    location_names.romk_c2_bomb: LocationData(BASE_ID + 0x83A, "essence"),
+    location_names.romk_c2_wing: LocationData(BASE_ID + 0x83B, "essence"),
 }
 
 romk_chapter_3_locations = {
     location_names.romk_chapter_3: LocationData(BASE_ID + 81),
+    location_names.romk_c3_cutter_1: LocationData(BASE_ID + 0x83C, "essence"),
+    location_names.romk_c3_sword: LocationData(BASE_ID + 0x83D, "essence"),
+    location_names.romk_c3_fighter: LocationData(BASE_ID + 0x83E, "essence"),
+    location_names.romk_c3_cutter_2: LocationData(BASE_ID + 0x83F, "essence"),
+    location_names.romk_c3_ice: LocationData(BASE_ID + 0x840, "essence"),
+    location_names.romk_c3_mirror: LocationData(BASE_ID + 0x841, "essence"),
+    location_names.romk_c3_parasol: LocationData(BASE_ID + 0x842, "essence"),
+    location_names.romk_c3_ninja: LocationData(BASE_ID + 0x843, "essence"),
+    location_names.romk_c3_wheel: LocationData(BASE_ID + 0x844, "essence"),
 }
 
 romk_chapter_4_locations = {
     location_names.romk_chapter_4: LocationData(BASE_ID + 82),
+    location_names.romk_c4_sword: LocationData(BASE_ID + 0x864, "essence"), # ???
+    location_names.romk_c4_fire: LocationData(BASE_ID + 0x845, "essence"),
+    location_names.romk_c4_yoyo: LocationData(BASE_ID + 0x846, "essence"),
+    location_names.romk_c4_beam: LocationData(BASE_ID + 0x847, "essence"),
 }
 
 romk_chapter_5_locations = {
     location_names.romk_chapter_5: LocationData(BASE_ID + 83),
+    location_names.romk_c5_sword: LocationData(BASE_ID + 0x848, "essence"),
+    location_names.romk_c5_wing: LocationData(BASE_ID + 0x849, "essence"),
+    location_names.romk_c5_ice: LocationData(BASE_ID + 0x84A, "essence"),
+    location_names.romk_c5_parasol: LocationData(BASE_ID + 0x84B, "essence"),
+    location_names.romk_c5_beam: LocationData(BASE_ID + 0x84C, "essence"),
+    location_names.romk_c5_hammer: LocationData(BASE_ID + 0x84D, "essence"),
+    location_names.romk_c5_plasma: LocationData(BASE_ID + 0x84E, "essence"),
+    location_names.romk_c5_cutter: LocationData(BASE_ID + 0x84F, "essence"),
+    location_names.romk_c5_mirror: LocationData(BASE_ID + 0x850, "essence"),
 }
 
 romk_chapter_6_locations = {
     location_names.romk_chapter_6: LocationData(BASE_ID + 84),
+    location_names.romk_c6_parasol: LocationData(BASE_ID + 0x851, "essence"),
+    location_names.romk_c6_jet: LocationData(BASE_ID + 0x852, "essence"),
+    location_names.romk_c6_wing_1: LocationData(BASE_ID + 0x853, "essence"),
+    location_names.romk_c6_wing_2: LocationData(BASE_ID + 0x854, "essence"),
+    location_names.romk_c6_suplex: LocationData(BASE_ID + 0x855, "essence"),
+    location_names.romk_c6_yoyo: LocationData(BASE_ID + 0x856, "essence"),
+    location_names.romk_c6_bomb: LocationData(BASE_ID + 0x857, "essence"),
 }
 
 romk_chapter_7_locations = {
     location_names.romk_chapter_7: LocationData(BASE_ID + 85),
     location_names.romk_complete: LocationData(None),
+    location_names.romk_c7_cutter_1: LocationData(BASE_ID + 0x858, "essence"),
+    location_names.romk_c7_parasol: LocationData(BASE_ID + 0x859, "essence"),
+    location_names.romk_c7_yoyo: LocationData(BASE_ID + 0x85A, "essence"),
+    location_names.romk_c7_stone: LocationData(BASE_ID + 0x85B, "essence"),
+    location_names.romk_c7_ninja_1: LocationData(BASE_ID + 0x85C, "essence"),
+    location_names.romk_c7_ninja_2: LocationData(BASE_ID + 0x85D, "essence"),
+    location_names.romk_c7_sleep: LocationData(BASE_ID + 0x85E, "essence"),
+    location_names.romk_c7_cutter_2: LocationData(BASE_ID + 0x85F, "essence"),
 }
 
 revenge_of_meta_knight_locations = {
