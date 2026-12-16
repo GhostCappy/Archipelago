@@ -53,6 +53,7 @@ ___
 - Swallowing two enemies will still give you at least one of the abilities or mix, even if the ability isn't unlocked.
 - When a progressive key is recieved for TGCO or MKU, the barrier will still be there visually (read more below)
 - Reloading Dyna Blade will sometimes spawn Iron Mam, even when defeated.
+- Unlocking "The True Arena" on the game select menu won't bring you to the game unless you go in and out of the menu.
   
 ___
 ### I found another bug, where do I report it?
