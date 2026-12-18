@@ -140,13 +140,11 @@ def revenge_of_metaknight_rules(world: "KSSUWorld") -> None:
     
     # Essences
     if world.options.essences:
-        # romk_c3_parasol & romk_c3_ninja
-        set_rule(world.get_location(location_names.romk_c3_mirror),
-             HasAny(item_names.hammer, item_names.stone))
+        for location in (location_names.romk_c3_mirror, location_names.romk_c3_parasol, location_names.romk_c3_ninja):
+            set_rule(world.get_location(location), HasAny(item_names.hammer, item_names.stone))
         
-        # romk_c6_bomb
-        set_rule(world.get_location(location_names.romk_c6_yoyo),
-             HasAny(item_names.wing, item_names.suplex))
+        for location in (location_names.romk_c6_yoyo, location_names.romk_c6_bomb):
+            set_rule(world.get_location(location), HasAny(item_names.wing, item_names.suplex))
 
 # Abilities that can access essences and food
 def milky_way_wishes_rules(world: "KSSUWorld") -> None:

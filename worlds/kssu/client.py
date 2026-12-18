@@ -19,6 +19,7 @@ from .items import (treasures, BASE_ID, main_games,
                     sub_games, copy_abilities, planets,
                     maingame_complete_table)
 from .locations import MWW_ABILITY_OFFSETS
+from .client_data import deluxe_essence_flags, ESSENCE_FLAGS, ESSENCE_FLAGS_SIZE
 
 
 import worlds._bizhawk as bizhawk
@@ -184,6 +185,9 @@ class KSSUClient(BizHawkClient):
     game_state = 0x04095B
     save_loaded = 0x06A860
     kirby_action = 0x0771CD
+    
+    # Future me here. Names like this are not helpful. 
+    # This is for making sure game doesnt blow up if trap is sent during bad state.
     omfg = 0x0BAF80
     
     ## Kirby
@@ -202,6 +206,7 @@ class KSSUClient(BizHawkClient):
     real_treasure_2 = 0x06E744
     tgco_gold = 0x06E748
     tgco_bosses = 0x06E74E
+    tgco_count = 0x06E752
     
     tgco_door_1 = 0x26E800
     tgco_door_2 = 0x26E532
@@ -601,6 +606,8 @@ class KSSUClient(BizHawkClient):
                     (self.samurai_ingame, 1, self.ram_mem_domain),
                     (self.megaton_ingame, 1, self.ram_mem_domain),
                     (self.save_loaded, 1, self.ram_mem_domain),
+                    
+                    (self.tgco_count, 1, self.ram_mem_domain),
 
                 ]
             )
@@ -676,7 +683,7 @@ class KSSUClient(BizHawkClient):
             playing_samurai = int.from_bytes(read_state[65], "little")
             playing_megaton = int.from_bytes(read_state[66], "little")
             save_ready = int.from_bytes(read_state[67], "little", signed=True)
-            
+            treasure_count = int.from_bytes(read_state[68], "little")
             
             # Check if save is loaded to avoid re-sending items
             if not (8 <= save_ready <= 32):
@@ -985,6 +992,17 @@ class KSSUClient(BizHawkClient):
                     await bizhawk.write(
                         ctx.bizhawk_ctx,
                         [(self.real_treasure_2, treasure_received_2.to_bytes(4, "little"), self.ram_mem_domain)],
+                    )
+                    
+                # Update treasure count
+                treasure_ids = range(BASE_ID + 19, BASE_ID + 79)
+                collected_things = ctx.checked_locations | send_locations
+                collected_treasures = sum(1 for loc in treasure_ids if loc in collected_things)
+                    
+                if treasure_count != collected_treasures:
+                    await bizhawk.write(
+                        ctx.bizhawk_ctx,
+                        [(self.tgco_count, collected_treasures.to_bytes(1, "little"), self.ram_mem_domain)],
                     )
                     
                 if bosses_defeated:
@@ -1353,6 +1371,15 @@ class KSSUClient(BizHawkClient):
                     loc = self.get_location(game_name, f"Level {level}")
                     if loc is not None:
                         send_locations.add(loc)
+                        
+            # --- Essences ---
+            if ctx.slot_data.get("essences"):
+                essence_flags = (await bizhawk.read(
+                    ctx.bizhawk_ctx,
+                    [(ESSENCE_FLAGS, ESSENCE_FLAGS_SIZE, self.ram_mem_domain)]))[0]
+                for loc_id, (offset, mask) in deluxe_essence_flags.items():
+                    if essence_flags[offset] & mask:
+                        send_locations.add(loc_id)
             
             # --- DeathLink ---
             # If deathlink is enabled in options, turn it on for client

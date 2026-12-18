@@ -186,6 +186,15 @@ class MilkyWayWishesMode(Choice):
     option_local = 0
     option_multiworld = 1
     default = 0
+
+class EssencesSanity(Toggle):
+    """
+    Adds Copy Essence pedestals across all main-games to the location pool.
+    This includes Dyna Blade, The Great Cave Offensive, Gourmet Race, Revenge Of Meta Knight, and Milky Way Wishes.
+    
+    AKA "Essence-sanity".
+    """
+    display_name = "Essence-sanity"
     
 # Not yet implemented
 class Foodsanity(OptionSet):
@@ -193,19 +202,12 @@ class Foodsanity(OptionSet):
     [Not currently implemented]
     
     Adds the specified consumables to the location pool. 
-    Options are Maxim Tomato, 1-Up, and Invincibility Candy.
+    Options are Maxim Tomato, Arena Maxim Tomato, 1-Up, and Invincibility Candy.
     """
     display_name = "Foodsanity"
-    valid_keys = ("Maxim Tomato", "1-Up", "Invincibility Candy")
+    valid_keys = ("Maxim Tomato", "1-Up", "Invincibility Candy", "Arena Maxim Tomato")
 
     default = frozenset()
-
-class EssencesSanity(Toggle):
-    """
-    Adds Copy Essence pedestals across all main-games to the location pool.
-    This includes Dyna Blade, The Great Cave Offensive, Gourmet Race, Revenge Of Meta Knight, and Milky Way Wishes.
-    """
-    display_name = "Essence-sanity"
     
 class Helpersanity(Choice):
     """
