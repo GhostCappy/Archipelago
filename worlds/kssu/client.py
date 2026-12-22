@@ -185,6 +185,8 @@ class KSSUClient(BizHawkClient):
     game_state = 0x04095B
     save_loaded = 0x06A860
     kirby_action = 0x0771CD
+    kirby_state_a = 0x0BAF7A
+    kirby_state_b = 0x0BAF7C
     
     # Future me here. Names like this are not helpful. 
     # This is for making sure game doesnt blow up if trap is sent during bad state.
@@ -385,7 +387,22 @@ class KSSUClient(BizHawkClient):
         await self.bizhawk_set_halfword(ctx, self.call_game_function, 2)
         
     async def eject_trap(self, ctx: "BizHawkClientContext") -> None:
-        await self.bizhawk_set_halfword(ctx, self.call_game_function, 3)
+        # For SOME reason you can't eject if floating so now we gotta check kirby's state directly.
+        read_state = await bizhawk.read(
+            ctx.bizhawk_ctx,
+            [
+                (self.kirby_state_a, 1, self.ram_mem_domain),
+                (self.kirby_state_b, 1, self.ram_mem_domain),
+            ]
+        )
+        state_a = int.from_bytes(read_state[0], "little")
+        state_b = int.from_bytes(read_state[1], "little")
+        
+        can_eject = ((state_a == 1 or 20 <= state_a <= 24) and state_b == 1)
+        
+        if can_eject:
+            await self.bizhawk_set_halfword(ctx, self.call_game_function, 3)
+        return can_eject
         
     # DO NOT FREEZE KIRBY IF HES ON A WARP STAR OR ON A CART ETC. THE GAME WILL FREEZE
     async def check_kirby_state(self, ctx: "BizHawkClientContext") -> None:
@@ -478,9 +495,10 @@ class KSSUClient(BizHawkClient):
                         self.item_queue.insert(0, item)
                 case "Eject Trap":
                     await self.check_kirby_state(ctx)
+                    eject = False
                     if self.bad_state == False:                    
-                        await self.eject_trap(ctx)
-                    else:
+                        eject = await self.eject_trap(ctx)
+                    if not eject:
                         self.item_queue.insert(0, item)
         else:
             pass
